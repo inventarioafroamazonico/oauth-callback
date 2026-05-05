@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conectando ao Google Drive...</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #3B2A1A;
+      color: #F5EDE8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    p  { font-size: 14px; color: #D4A898; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="icon">✅</div>
+  <h1>Conectado com sucesso!</h1>
+  <p>Pode fechar esta janela e voltar ao app.</p>
+
+  <script>
+    // Captura o token do hash da URL e salva no localStorage do app
+    const hash   = window.location.hash.slice(1);
+    const params = new URLSearchParams(hash);
+    const token  = params.get('access_token');
+    const exp    = params.get('expires_in') || '3600';
+
+    if (token) {
+      // Salva em chaves temporárias que o app vai ler ao fechar o browser
+      localStorage.setItem('_oauth_token_temp',   token);
+      localStorage.setItem('_oauth_expires_temp', exp);
+    } else {
+      document.querySelector('.icon').textContent = '❌';
+      document.querySelector('h1').textContent    = 'Erro na autenticação';
+      document.querySelector('p').textContent     = 'Token não recebido. Feche e tente novamente.';
+    }
+  </script>
+</body>
+</html>
